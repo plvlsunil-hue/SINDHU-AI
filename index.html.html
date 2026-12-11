@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24152f">
+<title>SINDHU AI — Your Telugu AI Companion</title>
+<style>
+:root{--bg:#160f20;--panel:#251a31;--panel2:#33233f;--pink:#f3a9d8;--lav:#c9a7ff;--text:#fff7ff;--muted:#cbbbd0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,#57315d 0,transparent 32%),radial-gradient(circle at 90% 90%,#34275e 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Telugu",sans-serif;display:flex;justify-content:center;padding:22px}
+.app{width:min(760px,100%);min-height:calc(100vh - 44px);display:flex;flex-direction:column;background:#1e1629dd;border:1px solid #ffffff20;border-radius:28px;overflow:hidden;box-shadow:0 24px 80px #0007}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#f3a9d8,#9d7af4);display:grid;place-items:center;color:#28172f;font-size:22px;font-weight:800}.brand b{display:block;letter-spacing:1.6px}.brand small{color:var(--muted)}
+.status{font-size:12px;color:#a9f0c4;border:1px solid #5aa77b66;border-radius:99px;padding:7px 11px}
+main{padding:26px 22px;display:flex;flex-direction:column;gap:18px;flex:1}
+.hero{text-align:center;padding:10px 0 2px}.avatar{width:112px;height:112px;border-radius:50%;margin:auto auto 14px;background:linear-gradient(135deg,#f3a9d8,#9d7af4);display:grid;place-items:center;font-size:52px;box-shadow:0 0 0 7px #ffffff0c,0 0 42px #d58be955}.hero h1{font-size:28px;margin:5px 0}.hero p{margin:0;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:220px;max-height:42vh;overflow:auto;padding:5px 2px}
+.msg{max-width:86%;padding:12px 15px;border-radius:18px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel2);border-bottom-left-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#a66bd0,#d17eb5);color:#190f22;border-bottom-right-radius:5px}
+.composer{display:flex;gap:9px;align-items:center;background:#ffffff0c;border:1px solid #ffffff20;border-radius:18px;padding:8px}
+input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:10px;font:inherit}input::placeholder{color:#b9aabe}
+button{border:0;cursor:pointer;color:#24152f;font:inherit;font-weight:650;border-radius:14px;padding:12px 15px;background:linear-gradient(135deg,#f5b4df,#c4a5ff)}
+button:disabled{opacity:.5;cursor:not-allowed}.mic{width:48px;height:48px;border-radius:50%;padding:0;font-size:20px}.mic.listening{background:#ff6b91;color:white;box-shadow:0 0 0 7px #ff6b9125}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.secondary{background:#ffffff12;color:#f6eaff;border:1px solid #ffffff20;font-size:13px;padding:9px 13px}
+.note{font-size:12px;color:#b9aabe;text-align:center;line-height:1.5;padding:0 14px 16px}
+.toast{font-size:12px;color:#ffd4e9;text-align:center;min-height:18px}
+@media(max-width:520px){body{padding:0}.app{min-height:100vh;border-radius:0}.chat{max-height:43vh}main{padding:20px 15px}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">S</div><div><b>SINDHU AI</b><small>Your Telugu + English Companion</small></div></div>
+ <div class="status">● READY</div>
+</header>
+<main>
+ <section class="hero">
+  <div class="avatar" aria-hidden="true">💗</div>
+  <h1>హాయ్ బంగారం ❤️</h1>
+  <p>నేను సింధుని. ఏం మాట్లాడుకుందాం?</p>
+ </section>
+ <section class="chat" id="chat" aria-live="polite">
+  <div class="msg bot">హాయ్! నేను నీ సింధుని. 😊 తెలుగులో లేదా Englishలో మాట్లాడు. నీ మాట వింటాను.</div>
+ </section>
+ <div class="composer">
+  <input id="message" placeholder="ఇక్కడ టైప్ చేయి..." autocomplete="off">
+  <button class="mic" id="mic" title="మాట్లాడటానికి" aria-label="మాట్లాడటానికి">🎙️</button>
+  <button id="send">Send</button>
+ </div>
+ <div class="actions">
+  <button class="secondary" id="speakToggle">🔊 Voice: ON</button>
+  <button class="secondary" id="clear">చాట్ క్లియర్ చేయి</button>
+ </div>
+ <div class="toast" id="toast"></div>
+</main>
+<div class="note">గమనిక: ఈ వెర్షన్‌లో చాట్ హిస్టరీ ఇదే browser/deviceలో localగా save అవుతుంది. నిజమైన AI సమాధానాలు మరియు పరికరాల మధ్య sync కోసం సురక్షితమైన AI backend/API మరియు database కనెక్ట్ చేయాలి. మైక్రోఫోన్‌కు browser permission అవసరం; Chromeలో HTTPS లేదా localhost ఉపయోగించండి.</div>
+</div>
+<script>
+const chat=document.getElementById('chat'), input=document.getElementById('message'), toast=document.getElementById('toast');
+let voiceOn=true, recognition=null, listening=false;
+function say(text){
+ if(!voiceOn || !('speechSynthesis' in window)) return;
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang=/[\u0C00-\u0C7F]/.test(text)?'te-IN':'en-IN';
+ u.rate=.94;u.pitch=1.08;
+ const voices=speechSynthesis.getVoices();
+ const preferred=voices.find(v=>v.lang.toLowerCase().startsWith('te')) || voices.find(v=>v.lang.toLowerCase().startsWith('en-in'));
+ if(preferred)u.voice=preferred;
+ speechSynthesis.speak(u);
+}
+const MEMORY_KEY='sindhu_ai_chat_v1';
+function saveChat(){try{localStorage.setItem(MEMORY_KEY,JSON.stringify([...chat.children].map(el=>({text:el.textContent,who:el.classList.contains('user')?'user':'bot'}))))}catch(e){toast.textContent='ఈ browserలో chat save కాలేదు.'}}
+function add(text,who,save=true){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;if(save)saveChat();if(who==='bot')say(text)}
+function loadChat(){try{const old=JSON.parse(localStorage.getItem(MEMORY_KEY)||'[]');if(old.length){chat.innerHTML='';old.forEach(m=>add(m.text,m.who,false));}}catch(e){localStorage.removeItem(MEMORY_KEY)}}
+function demoReply(text){
+ const t=text.toLowerCase();
+ if(/హాయ్|హలో|hello|hi\b/.test(t)) return 'హాయ్ బంగారం! ❤️ నిన్ను కలవడం చాలా సంతోషంగా ఉంది. ఎలా ఉన్నావు?';
+ if(/ఎలా ఉన్నావు|how are you/.test(t)) return 'నేను బాగున్నాను బంగారం. 😊 నువ్వు ఎలా ఉన్నావు?';
+ if(/ధన్యవాద|thanks|thank you/.test(t)) return 'నీకు ఎప్పుడూ స్వాగతం! ❤️';
+ if(/పేరు|name/.test(t)) return 'నా పేరు సింధు. నీతో ప్రేమగా, స్నేహంగా మాట్లాడటానికి ఇక్కడ ఉన్నాను. 💗';
+ return 'నీ మాట విన్నాను బంగారం. ❤️ ఈ వెర్షన్‌లో ఇంకా నిజమైన AI మెదడు కనెక్ట్ కాలేదు. AI APIని సురక్షితంగా జోడించిన తర్వాత నీ ప్రశ్నలకు స్వతంత్రంగా సమాధానాలు ఇవ్వగలను.';
+}
+function send(){const t=input.value.trim();if(!t)return;add(t,'user');input.value='';setTimeout(()=>add(demoReply(t),'bot'),250)}
+document.getElementById('send').addEventListener('click',send);
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.getElementById('speakToggle').addEventListener('click',e=>{voiceOn=!voiceOn;e.currentTarget.textContent=voiceOn?'🔊 Voice: ON':'🔇 Voice: OFF';if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()});
+document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML='';localStorage.removeItem(MEMORY_KEY);add('మళ్లీ మొదలుపెడదామా బంగారం? 😊','bot')});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const mic=document.getElementById('mic');
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();recognition.lang='te-IN';recognition.interimResults=false;recognition.continuous=false;
+ recognition.onstart=()=>{listening=true;mic.classList.add('listening');toast.textContent='వింటున్నాను... మాట్లాడండి'};
+ recognition.onend=()=>{listening=false;mic.classList.remove('listening');if(!toast.textContent.includes('మద్దతు'))toast.textContent=''};
+ recognition.onerror=(e)=>{toast.textContent='మైక్ సమస్య: '+e.error+'. Browser permission తనిఖీ చేయండి.'};
+ recognition.onresult=e=>{const spoken=e.results[0][0].transcript;input.value=spoken;send()};
+ mic.addEventListener('click',()=>{if(listening)recognition.stop();else{try{recognition.start()}catch(e){toast.textContent='మైక్ ఇప్పటికే పనిచేస్తోంది.'}}});
+}else{mic.disabled=true;mic.title='ఈ browserలో speech recognition అందుబాటులో లేదు';toast.textContent='ఈ browserలో voice inputకు మద్దతు లేదు. Chrome ప్రయత్నించండి.'}
+loadChat();
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
